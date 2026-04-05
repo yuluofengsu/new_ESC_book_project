@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "一键启动前后端",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "${env:SystemRoot}\\System32\\cmd.exe /c \"${workspaceFolder}\\start-dev.bat\"",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "仅检查并安装依赖",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "${env:SystemRoot}\\System32\\cmd.exe /c \"${workspaceFolder}\\start-dev.bat\" -SetupOnly",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "一键关闭前后端",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "${env:SystemRoot}\\System32\\cmd.exe /c \"${workspaceFolder}\\stop-dev.bat\"",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

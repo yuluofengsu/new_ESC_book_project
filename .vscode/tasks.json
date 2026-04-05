@@ -1,0 +1,109 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "setup: dev env",
+      "type": "shell",
+      "command": "${env:SystemRoot}\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "${workspaceFolder}\\start-dev.bat",
+        "-SetupOnly"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "dev: backend",
+      "type": "shell",
+      "command": "${env:SystemRoot}\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+        "${workspaceFolder}\\server\\manage.py",
+        "runserver",
+        "0.0.0.0:8000"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "dev"
+      },
+      "problemMatcher": {
+        "owner": "custom",
+        "pattern": {
+          "regexp": ".+"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Watching for file changes with StatReloader|Performing system checks",
+          "endsPattern": "Starting development server at http://"
+        }
+      }
+    },
+    {
+      "label": "dev: frontend",
+      "type": "shell",
+      "command": "${env:SystemRoot}\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "cd /d ${workspaceFolder}\\client && npm run serve"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "dev"
+      },
+      "problemMatcher": {
+        "owner": "custom",
+        "pattern": {
+          "regexp": ".+"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Starting development server",
+          "endsPattern": "App running at:"
+        }
+      }
+    },
+    {
+      "label": "dev: start all",
+      "type": "shell",
+      "command": "${env:SystemRoot}\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "${workspaceFolder}\\start-dev.bat"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "dev: stop all",
+      "type": "shell",
+      "command": "${env:SystemRoot}\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "${workspaceFolder}\\stop-dev.bat"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
